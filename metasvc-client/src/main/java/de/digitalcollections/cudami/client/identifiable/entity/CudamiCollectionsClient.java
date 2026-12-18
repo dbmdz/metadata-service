@@ -89,6 +89,11 @@ public class CudamiCollectionsClient extends CudamiEntitiesClient<Collection> {
         Collection.class);
   }
 
+  public PageResponse<Collection> findCollections(PageRequest pageRequest)
+      throws TechnicalException {
+    return doGetRequestForPagedObjectList(baseEndpoint, pageRequest);
+  }
+
   public PageResponse<DigitalObject> findDigitalObjects(
       UUID collectionUuid, PageRequest pageRequest) throws TechnicalException {
     return doGetRequestForPagedObjectList(
